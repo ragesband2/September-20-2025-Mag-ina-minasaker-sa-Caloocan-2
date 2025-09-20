@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mag-ina minasaker sa Caloocan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .article-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .sharing-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .share-btn {
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .advertisement {
+            background-color: #eee;
+            height: 100px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .article-body {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            line-height: 1.6;
+        }
+
+        .interactive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .interactive-table th,
+        .interactive-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .interactive-table th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        .clickable-row {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .clickable-row:hover {
+            background-color: #f0f0f0;
+        }
+
+        .hidden-image {
+            display: none;
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .image-container {
+            position: relative;
+        }
+
+        @keyframes glowEffect {
+            0% { filter: hue-rotate(0deg) saturate(100%) brightness(100%); }
+            50% { filter: hue-rotate(180deg) saturate(150%) brightness(120%); }
+            100% { filter: hue-rotate(360deg) saturate(100%) brightness(100%); }
+        }
+
+        .glow-animation {
+            animation: glowEffect 2s ease-in-out infinite;
+        }
+
+        .speech-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .voice-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .voice-active {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">PHILSTAR</div>
+            <ul class="nav-links">
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">BANSAMETRO</a></li>
+                <li><a href="#">PROBINSIYA</a></li>
+                <li><a href="#">OPINYON</a></li>
+                <li><a href="#">PALARO</a></li>
+                <li><a href="#">SHOWBIZ</a></li>
+                <li><a href="#">TRUE CONFESSIONS</a></li>
+                <li><a href="#">DR. LOVE</a></li>
+                <li><a href="#">LITRA-TALK</a></li>
+                <li><a href="#">KUTO</a></li>
+                <li><a href="#">B</a></li>
+                <li><a href="#">KOMIKS</a></li>
+                <li><a href="#">SUPPORT PHILSTAR</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div class="article-header">
+            <h1 class="article-title">Mag-ina minasaker sa Caloocan</h1>
+            <div class="article-meta">
+                Danilo Garcia - Pilipino Star Ngayon<br>
+                July 13, 2016 | 12:00am
+            </div>
+            
+            <div class="sharing-buttons">
+                <button class="share-btn">Facebook</button>
+                <button class="share-btn">Messenger</button>
+                <button class="share-btn">Twitter</button>
+                <span>0</span>
+            </div>
+        </div>
+
+        <div class="advertisement">
+            ADVERTISEMENT
+        </div>
+
+        <div class="article-body">
+            <p>MANILA, Philippines – Nag-uumpisa nang maagnas ang bangkay ng isang 51-anyos na ginang at dalagita nitong anak nang matagpuan sa loob ng kanilang bahay na tadtad ng saksak, kahapon ng umaga sa Caloocan City.</p>
+
+            <p>Nakilala ang mga nasawi na sina Carol Suizo, 51, at anak na si Angel, 14-anyos, kapwa ng Champaca Street, Sampaguita Village, Brgy. 175 ng naturang lungsod.</p>
+
+            <p>Sa ulat ng pulisya, nadiskubre ang bangkay ng mag-ina dakong alas-11 ng umaga ng kanilang kaanak na si Aikee Nario, ng Gulod, Quezon City.</p>
+
+            <p>Ayon kay Nario, tumawag sa kanya ang pinsan na si Edwin Suizo, isang seaman, at nakiusap na bisitahin ang kanyang mag-ina dahil sa hindi makontak ang mga ito. Nang makarating siya sa bahay ng mag-ina, natagpuan niya ang bangkay ni Carol sa unang palapag ng bahay habang ang pamangkin naman niyang si Angel ay sa kuwarto sa ikalawang palapag nadiskubre.</p>
+
+            <p>Ayon pa kay Nario, isang kaanak nila na kinilalang si Ryan Vitanzos ang huling tao na bumisita sa bahay ng mag-ina bago ma­tagpuan ang kanilang mga bangkay. Gipit umano­ sa pera si Vitanzos at pakay na mangutang kay Carol.</p>
+
+            <p>Ayon naman sa mga kapitbahay, isang lalaki na tumutugma ang hitsura ni Vitanzos ang nakita nilang lumabas ng bahay ng mga biktima nitong Lunes ng madaling araw. Nakasuot ang lalaki ng itim na jacket at may dalang payong. Patuloy ang imbestigasyon ngayon ng pulisya sa naturang krimen.</p>
+
+            <table class="interactive-table">
+                <thead>
+                    <tr>
+                        <th>Detalye</th>
+                        <th>Impormasyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable-row" data-info="biktima">
+                        <td>Biktima</td>
+                        <td>Carol Suizo (51) at Angel Suizo (14)</td>
+                    </tr>
+                    <tr class="clickable-row" data-info="lugar">
+                        <td>Lugar</td>
+                        <td>Champaca Street, Sampaguita Village, Brgy. 175, Caloocan City</td>
+                    </tr>
+                    <tr class="clickable-row" data-info="orihinal">
+                        <td>Orihinal na Pagkatuklas</td>
+                        <td>Alas-11 ng umaga ng kaanak na si Aikee Nario</td>
+                    </tr>
+                    <tr class="clickable-row" data-info="suspek">
+                        <td>Suspek</td>
+                        <td>Ryan Vitanzos (huling bumisita bago matagpuan ang mga katawan)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div id="image-container" class="image-container"></div>
+        </div>
+    </div>
+
+    <button class="voice-control" id="voiceBtn">🎤</button>
+
+    <script>
+        // Image database for interactive table
+        const imageData = {
+            biktima: {
+                src: "https://picsum.photos/seed/victim1/400/300.jpg",
+                alt: "Bangkay ni Carol at Angel Suizo"
+            },
+            lugar: {
+                src: "https://picsum.photos/seed/location1/400/300.jpg",
+                alt: "Bahay sa Champaca Street, Caloocan"
+            },
+            orihinal: {
+                src: "https://picsum.photos/seed/discovery1/400/300.jpg",
+                alt: "Pagkatuklas ng mga katawan"
+            },
+            suspek: {
+                src: "https://picsum.photos/seed/suspect1/400/300.jpg",
+                alt: "Ryan Vitanzos (suspek)"
+            }
+        };
+
+        // Add click event listeners to table rows
+        document.querySelectorAll('.clickable-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const infoType = this.getAttribute('data-info');
+                const container = document.getElementById('image-container');
+                
+                // Clear previous image
+                container.innerHTML = '';
+                
+                // Create new image element
+                const img = document.createElement('img');
+                img.src = imageData[infoType].src;
+                img.alt = imageData[infoType].alt;
+                img.classList.add('hidden-image');
+                
+                // Show image with animation
+                setTimeout(() => {
+                    img.style.display = 'block';
+                    img.classList.add('glow-animation');
+                }, 100);
+                
+                container.appendChild(img);
+            });
+        });
+
+        // Speech Synthesis Functionality
+        let isSpeaking = false;
+        const voiceBtn = document.getElementById('voiceBtn');
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                
+                // Repeat speaking until stopped
+                const repeatSpeak = () => {
+                    if (isSpeaking) {
+                        speechSynthesis.speak(utterance);
+                        utterance.onend = repeatSpeak;
+                    }
+                };
+                
+                utterance.onstart = () => {
+                    voiceBtn.classList.add('voice-active');
+                };
+                
+                utterance.onend = repeatSpeak;
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Ang iyong browser ay hindi suportahan ang pagbigkas ng teksto.");
+            }
+        }
+
+        function stopSpeaking() {
+            isSpeaking = false;
+            speechSynthesis.cancel();
+            voiceBtn.classList.remove('voice-active');
+        }
+
+        voiceBtn.addEventListener('click', function() {
+            if (!isSpeaking) {
+                isSpeaking = true;
+                const articleText = document.querySelector('.article-body').textContent;
+                speakText(articleText);
+            } else {
+                stopSpeaking();
+            }
+        });
+
+        // Stop speaking when leaving page
+        window.addEventListener('beforeunload', stopSpeaking);
+
+        // Initialize with first paragraph spoken
+        window.addEventListener('load', function() {
+            const firstParagraph = document.querySelector('.article-body p').textContent;
+            console.log("Press the microphone button to hear the article read aloud");
+        });
+    </script>
+</body>
+</html>
